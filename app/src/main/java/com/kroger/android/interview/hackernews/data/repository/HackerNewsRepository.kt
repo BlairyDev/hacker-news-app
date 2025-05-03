@@ -23,7 +23,7 @@ class HackerNewsRepositoryReal @Inject constructor(
 
         return if (topStories.isSuccessful) {
             val result = buildList<Item> {
-                val response: List<String>? = topStories.body()?.take(20)
+                val response: List<String>? = topStories.body()?.take(50)
 
                 response?.forEach { story ->
                     val newsDetail = hackerNewsApi.getNewsDetails(story)
